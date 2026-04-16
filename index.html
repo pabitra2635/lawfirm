@@ -5,26 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aurelius & Co. | Ultra-Premium Legal Representation</title>
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- External Libraries -->
-    <!-- GSAP for Live Advanced Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- SplitType for 3D Text Splitting -->
     <script src="https://unpkg.com/split-type"></script>
-    <!-- Vanilla Tilt for 3D Cards -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-    <!-- Lenis for Buttery Smooth Momentum Scrolling -->
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -58,9 +50,7 @@
         }
     </script>
 
-    <!-- Custom CSS -->
     <style>
-        /* Base & Relaxing Reset */
         body {
             background-color: #F8F5F0;
             color: #0B132B;
@@ -68,7 +58,6 @@
             cursor: none;
         }
         
-        /* Lenis Smooth Scroll Recommended CSS */
         html.lenis { height: auto; }
         .lenis.lenis-smooth { scroll-behavior: auto !important; }
         .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -79,7 +68,6 @@
         ::-webkit-scrollbar-track { background: #030712; }
         ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
 
-        /* Cinematic Noise Overlay for "Always Live" feel */
         .noise-overlay {
             position: fixed; inset: 0; z-index: 9997; pointer-events: none; opacity: 0.04;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
@@ -87,7 +75,6 @@
         }
         @keyframes noise-shift { 0% { transform: translate(0, 0); } 100% { transform: translate(-2%, -2%); } }
 
-        /* Custom Cursor */
         @media (hover: none) and (pointer: coarse) {
             body { cursor: auto; }
             .custom-cursor, .custom-cursor-follower { display: none !important; }
@@ -107,14 +94,12 @@
         .cursor-hover .custom-cursor { width: 80px; height: 80px; background-color: rgba(212, 175, 55, 0.08); mix-blend-mode: normal; border: 1px solid #D4AF37;}
         .cursor-hover .custom-cursor-follower { opacity: 0; }
 
-        /* Preloader */
         #preloader {
             position: fixed; inset: 0; z-index: 10000;
             background: #030712; display: flex; justify-content: center; align-items: center; flex-direction: column;
         }
         .loader-line { width: 0; height: 1px; background: #D4AF37; margin-top: 20px; }
 
-        /* 3D Glass Panel Setup */
         .glass-panel {
             background: rgba(11, 19, 43, 0.4); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
             border: 1px solid rgba(212, 175, 55, 0.1); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
@@ -129,14 +114,12 @@
         .pop-out { transform: translateZ(50px); transition: transform 0.4s ease; }
         .pop-out-extreme { transform: translateZ(80px); transition: transform 0.4s ease; }
         
-        /* Text Gradients & Shadows */
         .text-gold-gradient {
             background: linear-gradient(135deg, #F9E596 0%, #D4AF37 50%, #997A15 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .text-3d-shadow { text-shadow: 0px 8px 20px rgba(0, 0, 0, 0.7); }
 
-        /* Magnetic Button */
         .magnetic-btn {
             display: inline-flex; justify-content: center; align-items: center;
             position: relative; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -150,31 +133,28 @@
         }
         .btn-fill-gold:hover::after { transform: scaleY(1); transform-origin: top; }
 
-        /* Infinite Marquee */
         .marquee-wrapper { overflow: hidden; display: flex; white-space: nowrap; width: 100%; }
         .marquee-content { display: flex; animation: marquee 30s linear infinite; }
         @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
-        /* Continuous Rotating element */
         .always-rotate { animation: slow-spin 20s linear infinite; }
         @keyframes slow-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Continuous Slow Pan Background */
         .pan-bg { animation: slow-pan 30s ease-in-out infinite alternate; }
         @keyframes slow-pan { 0% { transform: scale(1.1) translate(0, 0); } 100% { transform: scale(1.1) translate(-2%, 2%); } }
 
-        /* Hide elements initially for GSAP reveal */
         .gsap-reveal { visibility: hidden; }
+
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-icon { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         
         .horizontal-scroll-container { width: 300vw; height: 100vh; display: flex; flex-wrap: nowrap; }
     </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-navy-900">
 
-    <!-- Cinematic Noise Overlay -->
     <div class="noise-overlay"></div>
 
-    <!-- Preloader -->
     <div id="preloader">
         <div class="font-serif text-3xl md:text-5xl text-gold tracking-widest uppercase relative overflow-hidden">
             <span class="inline-block preloader-text">Aurelius<span class="text-white">.</span></span>
@@ -182,11 +162,9 @@
         <div class="loader-line"></div>
     </div>
 
-    <!-- Custom Cursor -->
     <div class="custom-cursor"></div>
     <div class="custom-cursor-follower"></div>
 
-    <!-- Navigation -->
     <nav id="navbar" class="fixed w-full z-50 top-0 py-8 px-6 lg:px-12 text-white transition-all duration-500">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <a href="#" class="font-serif text-2xl lg:text-3xl font-bold tracking-widest flex items-center gap-3 group interactive">
@@ -200,6 +178,7 @@
                 <a href="#expertise" class="interactive hover:text-gold transition-colors">Expertise</a>
                 <a href="#leadership" class="interactive hover:text-gold transition-colors">Partners</a>
                 <a href="#victories" class="interactive hover:text-gold transition-colors">Victories</a>
+                <a href="#insights" class="interactive hover:text-gold transition-colors">Insights</a>
                 <div class="magnetic-wrap interactive">
                     <a href="#contact" class="magnetic-btn btn-fill-gold px-8 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(212,175,55,0.2)]">
                         Consultation
@@ -209,7 +188,6 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <header class="relative h-screen flex items-center justify-center overflow-hidden perspective-1000">
         <div class="absolute inset-0 z-0 bg-hero-pattern bg-cover bg-center pan-bg" id="hero-bg"></div>
         <div class="absolute inset-0 z-0 bg-gradient-to-b from-navy-900/70 via-navy-900/50 to-navy-900"></div>
@@ -247,11 +225,9 @@
         <style>@keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }</style>
     </header>
 
-    <!-- NEW: Live Infinite Marquee -->
     <div class="bg-gold text-navy-900 py-4 border-y border-navy-800 relative z-30">
         <div class="marquee-wrapper">
             <div class="marquee-content font-serif text-xl tracking-widest uppercase font-bold items-center">
-                <!-- Double content for infinite loop -->
                 <span class="mx-8"><i class="fa-solid fa-star text-sm mx-2"></i> New York</span>
                 <span class="mx-8"><i class="fa-solid fa-star text-sm mx-2"></i> London</span>
                 <span class="mx-8"><i class="fa-solid fa-star text-sm mx-2"></i> Geneva</span>
@@ -268,17 +244,14 @@
         </div>
     </div>
 
-    <!-- About Section with 3D Image Parallax -->
     <section id="about" class="py-32 bg-cream relative overflow-hidden z-20">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-20">
-            <!-- 3D Image Composition -->
             <div class="w-full lg:w-1/2 relative h-[600px] perspective-1000 about-image-container interactive">
                 <div class="w-full h-full rounded-sm overflow-hidden shadow-2xl relative" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-glare data-tilt-max-glare="0.3">
                     <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lead Advocate" class="w-full h-full object-cover about-img transform scale-[1.15]">
                     <div class="absolute inset-0 bg-navy-900/10"></div>
                 </div>
                 
-                <!-- 3D Floating Stamp -->
                 <div class="absolute -top-12 -left-12 w-32 h-32 always-rotate opacity-80 pointer-events-none mix-blend-multiply text-navy-900 flex items-center justify-center">
                    <svg viewBox="0 0 100 100" class="w-full h-full">
                        <path d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="transparent" id="circleText"/>
@@ -288,7 +261,6 @@
                    </svg>
                 </div>
 
-                <!-- Floating 3D Badge -->
                 <div class="absolute -bottom-8 -right-8 bg-white p-8 rounded-sm shadow-2xl max-w-xs pop-out-extreme border-l-4 border-gold float-anim">
                     <i class="fa-solid fa-quote-left text-3xl text-gold mb-4 opacity-50"></i>
                     <p class="font-serif text-navy-900 text-lg leading-snug mb-4 italic">"The law is not merely a shield; in the right hands, it is a scalpel."</p>
@@ -296,7 +268,6 @@
                 </div>
             </div>
 
-            <!-- Content -->
             <div class="w-full lg:w-1/2">
                 <div class="flex items-center gap-4 mb-6 gsap-fade-up">
                     <div class="h-[1px] w-16 bg-gold"></div>
@@ -317,7 +288,6 @@
         </div>
     </section>
 
-    <!-- NEW SECTION: 3D Leadership Cards -->
     <section id="leadership" class="py-32 bg-white relative overflow-hidden z-20 border-t border-cream-dark">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
             <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
@@ -334,7 +304,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <!-- Partner 1 -->
                 <div class="h-[500px] rounded-sm relative group interactive cursor-pointer gsap-fade-up card-float-1" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000">
                     <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover rounded-sm filter grayscale transition-all duration-700 group-hover:grayscale-0">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
@@ -346,7 +315,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Partner 2 -->
                 <div class="h-[500px] rounded-sm relative group interactive cursor-pointer gsap-fade-up card-float-2 mt-0 lg:mt-12" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000">
                     <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover rounded-sm filter grayscale transition-all duration-700 group-hover:grayscale-0">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
@@ -358,7 +326,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Partner 3 -->
                 <div class="h-[500px] rounded-sm relative group interactive cursor-pointer gsap-fade-up card-float-3 mt-0 lg:mt-24" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000">
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover rounded-sm filter grayscale transition-all duration-700 group-hover:grayscale-0">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
@@ -374,7 +341,6 @@
         </div>
     </section>
 
-    <!-- Expertise Section (3D Effect Cards with continuous float) -->
     <section id="expertise" class="py-32 bg-[#02040A] text-white relative">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
             <div class="flex flex-col items-center text-center mb-24">
@@ -387,7 +353,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 3D Card 1 -->
                 <div class="glass-panel p-10 group interactive rounded-xl card-3d card-float-1" data-tilt data-tilt-max="15" data-tilt-speed="300" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1000">
                     <div class="pop-out">
                         <div class="w-16 h-16 rounded-full bg-navy-800 border border-gold/30 flex items-center justify-center mb-8 text-gold text-2xl shadow-[0_0_15px_rgba(212,175,55,0.2)]">
@@ -398,7 +363,6 @@
                     </div>
                 </div>
 
-                <!-- 3D Card 2 -->
                 <div class="glass-panel p-10 group interactive rounded-xl card-3d card-float-2" data-tilt data-tilt-max="15" data-tilt-speed="300" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1000">
                     <div class="pop-out">
                         <div class="w-16 h-16 rounded-full bg-navy-800 border border-gold/30 flex items-center justify-center mb-8 text-gold text-2xl shadow-[0_0_15px_rgba(212,175,55,0.2)]">
@@ -409,7 +373,6 @@
                     </div>
                 </div>
 
-                <!-- 3D Card 3 -->
                 <div class="glass-panel p-10 group interactive rounded-xl card-3d card-float-3" data-tilt data-tilt-max="15" data-tilt-speed="300" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1000">
                     <div class="pop-out">
                         <div class="w-16 h-16 rounded-full bg-navy-800 border border-gold/30 flex items-center justify-center mb-8 text-gold text-2xl shadow-[0_0_15px_rgba(212,175,55,0.2)]">
@@ -423,10 +386,8 @@
         </div>
     </section>
 
-    <!-- Horizontal Scroll Section (Landmark Victories) -->
     <section id="victories" class="bg-navy-900 text-white overflow-hidden relative border-t border-gold/10">
         <div class="horizontal-scroll-wrapper flex">
-            <!-- Intro Panel -->
             <div class="w-screen h-screen flex-shrink-0 flex items-center justify-center relative p-6 lg:p-20">
                 <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1505664177941-a0f000b4594c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-10"></div>
                 <div class="max-w-4xl text-center relative z-10">
@@ -436,7 +397,6 @@
                 </div>
             </div>
 
-            <!-- Panel 1 -->
             <div class="w-screen h-screen flex-shrink-0 flex items-center justify-center p-6 lg:p-20 relative overflow-hidden">
                 <div class="absolute -right-20 top-20 text-[20rem] font-serif font-bold text-white/5 pointer-events-none">01</div>
                 <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center z-10">
@@ -452,7 +412,6 @@
                 </div>
             </div>
 
-            <!-- Panel 2 -->
             <div class="w-screen h-screen flex-shrink-0 flex items-center justify-center p-6 lg:p-20 relative overflow-hidden">
                 <div class="absolute -right-20 top-20 text-[20rem] font-serif font-bold text-white/5 pointer-events-none">02</div>
                 <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center z-10">
@@ -470,7 +429,139 @@
         </div>
     </section>
 
-    <!-- Global Stats Counter -->
+    <section id="insights" class="py-32 bg-cream relative overflow-hidden z-20 border-t border-cream-dark">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div>
+                    <div class="flex items-center gap-4 mb-6 gsap-fade-up">
+                        <div class="h-[1px] w-16 bg-gold"></div>
+                        <span class="text-gold uppercase tracking-[0.2em] text-xs font-bold">Insights</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-serif text-navy-900 split-3d-dark leading-[1.1]">Intellectual <br>Capital.</h2>
+                </div>
+                <div class="magnetic-wrap interactive gsap-fade-up pb-4">
+                    <a href="#" class="magnetic-btn px-8 py-3 rounded-full border border-navy-900/20 text-navy-900 font-sans font-medium uppercase tracking-widest text-xs hover:bg-navy-900 hover:text-white transition-all duration-300">
+                        View All Publications
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <a href="#" class="group interactive block gsap-fade-up">
+                    <div class="w-full h-72 overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://www.onlinelogomaker.com/blog/wp-content/uploads/2019/08/1e0ae1e5dbc97ad62e3eade3d570b206-2.jpeg" class="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-1000 ease-out filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-navy-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest">Corporate Law</span>
+                        <span class="text-gray-400 text-[10px] uppercase tracking-widest">Oct 12, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-serif text-navy-900 mb-3 group-hover:text-gold transition-colors duration-300">Navigating Cross-Border M&A in Volatile Markets</h3>
+                    <p class="text-sm text-navy-700/80 font-light leading-relaxed mb-4 line-clamp-2">An intricate look at how changing regulatory frameworks are shifting the paradigm for multi-national acquisitions.</p>
+                    <div class="flex items-center text-xs font-bold uppercase tracking-widest text-navy-900 group-hover:text-gold transition-colors">
+                        Read Analysis <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <a href="#" class="group interactive block gsap-fade-up" style="transition-delay: 100ms;">
+                    <div class="w-full h-72 overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://618media.com/wp-content/uploads/2024/02/future-proofing-your-law-firm-s-seo.webp" class="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-1000 ease-out filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-navy-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest">Digital Assets</span>
+                        <span class="text-gray-400 text-[10px] uppercase tracking-widest">Sep 28, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-serif text-navy-900 mb-3 group-hover:text-gold transition-colors duration-300">The Future of Decentralized Finance Regulation</h3>
+                    <p class="text-sm text-navy-700/80 font-light leading-relaxed mb-4 line-clamp-2">Evaluating the SEC's latest mandates and how institutional investors can preemptively structure their digital portfolios.</p>
+                    <div class="flex items-center text-xs font-bold uppercase tracking-widest text-navy-900 group-hover:text-gold transition-colors">
+                        Read Analysis <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <a href="#" class="group interactive block gsap-fade-up" style="transition-delay: 200ms;">
+                    <div class="w-full h-72 overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1554774853-719586f82d77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-1000 ease-out filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-navy-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest">Private Wealth</span>
+                        <span class="text-gray-400 text-[10px] uppercase tracking-widest">Sep 15, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-serif text-navy-900 mb-3 group-hover:text-gold transition-colors duration-300">Sovereign Wealth Shielding Strategies</h3>
+                    <p class="text-sm text-navy-700/80 font-light leading-relaxed mb-4 line-clamp-2">Bespoke trust structures designed to insulate multi-generational assets from geopolitical instability.</p>
+                    <div class="flex items-center text-xs font-bold uppercase tracking-widest text-navy-900 group-hover:text-gold transition-colors">
+                        Read Analysis <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-32 bg-navy-900 text-white relative z-20 border-t border-gold/10">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="flex flex-col items-center text-center mb-20">
+                <div class="flex items-center gap-4 mb-6 gsap-fade-up">
+                    <div class="h-[1px] w-16 bg-gold"></div>
+                    <span class="text-gold uppercase tracking-[0.2em] text-xs font-bold">Inquiries</span>
+                    <div class="h-[1px] w-16 bg-gold"></div>
+                </div>
+                <h2 class="text-4xl md:text-6xl font-serif split-3d leading-[1.1]">Client Directives</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item border-b border-white/10 gsap-fade-up interactive">
+                    <button class="faq-btn w-full py-8 flex justify-between items-center text-left focus:outline-none group">
+                        <span class="text-xl md:text-2xl font-serif group-hover:text-gold transition-colors">What is the firm's client acceptance criteria?</span>
+                        <span class="text-gold text-2xl faq-icon group-hover:scale-125 transition-transform"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="pb-8 text-gray-400 font-light leading-relaxed pr-12">
+                            Aurelius & Co. operates strictly as a boutique firm catering to high-net-worth individuals, global conglomerates, and sovereign entities. We accept cases selectively, ensuring each client receives the undivided attention and limitless resources of our senior partners.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-white/10 gsap-fade-up interactive">
+                    <button class="faq-btn w-full py-8 flex justify-between items-center text-left focus:outline-none group">
+                        <span class="text-xl md:text-2xl font-serif group-hover:text-gold transition-colors">Do you handle international arbitration?</span>
+                        <span class="text-gold text-2xl faq-icon group-hover:scale-125 transition-transform"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="pb-8 text-gray-400 font-light leading-relaxed pr-12">
+                            Yes. We represent clients across 42 global jurisdictions. Our attorneys possess deep expertise in cross-border disputes, regulatory compliance, and arbitration tribunals in London, Geneva, Dubai, and Singapore.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-white/10 gsap-fade-up interactive">
+                    <button class="faq-btn w-full py-8 flex justify-between items-center text-left focus:outline-none group">
+                        <span class="text-xl md:text-2xl font-serif group-hover:text-gold transition-colors">How is client confidentiality maintained?</span>
+                        <span class="text-gold text-2xl faq-icon group-hover:scale-125 transition-transform"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="pb-8 text-gray-400 font-light leading-relaxed pr-12">
+                            Discretion is the cornerstone of our practice. All physical and digital communications utilize military-grade encryption. Furthermore, we mandate strict non-disclosure agreements across our entire staff and leverage closed-loop infrastructure for case management.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-white/10 gsap-fade-up interactive">
+                    <button class="faq-btn w-full py-8 flex justify-between items-center text-left focus:outline-none group">
+                        <span class="text-xl md:text-2xl font-serif group-hover:text-gold transition-colors">What is your fee structuring methodology?</span>
+                        <span class="text-gold text-2xl faq-icon group-hover:scale-125 transition-transform"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="pb-8 text-gray-400 font-light leading-relaxed pr-12">
+                            Our fee structures are bespoke, reflecting the complexity and demands of the legal challenge. We offer retainer-based arrangements for ongoing corporate counsel, tailored contingency models for massive commercial litigation, and fixed-fee structures for specific transactional milestones.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="py-24 bg-gold text-navy-900 relative z-20">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
             <div class="stat-block">
@@ -492,7 +583,6 @@
         </div>
     </section>
 
-    <!-- Contact / Consultation -->
     <section id="contact" class="py-32 bg-cream text-navy-900 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
             <div class="lg:col-span-5 flex flex-col justify-center">
@@ -549,7 +639,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="bg-[#02040A] text-gray-500 py-16 border-t border-gray-900 font-sans relative z-10">
         <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-8">
@@ -567,14 +656,12 @@
         </div>
     </footer>
 
-    <!-- GSAP, Lenis, and Logic Scripts -->
     <script>
-        // --- 1. Register Plugins & Init Lenis (Smooth Momentum Scroll) ---
         gsap.registerPlugin(ScrollTrigger);
 
         const lenis = new Lenis({
             duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
             direction: 'vertical',
             gestureDirection: 'vertical',
             smooth: true,
@@ -588,7 +675,6 @@
         gsap.ticker.add((time) => { lenis.raf(time * 1000) });
         gsap.ticker.lagSmoothing(0);
 
-        // --- 2. Custom Cursor ---
         const cursor = document.querySelector('.custom-cursor');
         const follower = document.querySelector('.custom-cursor-follower');
         let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
@@ -611,7 +697,6 @@
             el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
         });
 
-        // --- 3. Preloader & Master Timeline ---
         const masterTl = gsap.timeline();
         
         window.addEventListener('load', () => {
@@ -626,8 +711,6 @@
             }, "-=1.5");
         });
 
-        // --- 4. ScrollTrigger Animations ---
-        
         const darkTextElements = document.querySelectorAll('.split-3d-dark');
         darkTextElements.forEach(el => {
             const split = new SplitType(el, { types: 'words' });
@@ -645,13 +728,11 @@
             });
         });
 
-        // Image Parallax (Linked to Lenis scroll)
         gsap.to('.about-img', {
             scrollTrigger: { trigger: '.about-image-container', start: 'top bottom', end: 'bottom top', scrub: true },
             yPercent: 15, ease: 'none'
         });
 
-        // Horizontal Scroll Section (Victories)
         const scrollWrapper = document.querySelector('.horizontal-scroll-wrapper');
         const panels = gsap.utils.toArray('.horizontal-scroll-wrapper > div');
         
@@ -667,13 +748,11 @@
             }
         });
 
-        // 3D Cards Stagger Reveal
         gsap.from('.card-3d', {
             scrollTrigger: { trigger: '#expertise', start: 'top 70%' },
             y: 100, rotateY: 20, opacity: 0, duration: 1.5, stagger: 0.2, ease: 'power4.out', transformOrigin: 'left center'
         });
 
-        // Counters
         const stats = document.querySelectorAll('.stat-block');
         stats.forEach(stat => {
             const counter = stat.querySelector('.counter');
@@ -689,20 +768,17 @@
             });
         });
 
-        // Navbar bg change
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if(window.scrollY > 50) nav.classList.add('scrolled');
             else nav.classList.remove('scrolled');
         });
 
-        // --- 5. "Always Live" Floating Animations (Yoyo Tweens) ---
         gsap.to('.float-anim', { y: -15, duration: 2.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
         gsap.to('.card-float-1', { y: -10, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0 });
         gsap.to('.card-float-2', { y: -10, duration: 3.5, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.5 });
         gsap.to('.card-float-3', { y: -10, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1 });
 
-        // --- 6. Magnetic Buttons ---
         document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
             const btn = wrap.querySelector('.magnetic-btn');
             wrap.addEventListener('mousemove', (e) => {
@@ -716,7 +792,6 @@
             });
         });
 
-        // --- 7. Subtle Particles ---
         const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth; canvas.height = window.innerHeight;
@@ -742,6 +817,26 @@
             requestAnimationFrame(animate);
         }
         animate();
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-content').style.maxHeight = null;
+                    i.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    const content = item.querySelector('.faq-content');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    item.querySelector('.faq-icon').style.transform = 'rotate(45deg)';
+                }
+            });
+        });
     </script>
 </body>
 </html>
